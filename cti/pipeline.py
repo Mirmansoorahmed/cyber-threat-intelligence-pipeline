@@ -11,7 +11,7 @@ from . import attack, detections, gate, ingest, normalize, relevance, report
 from .common import PipelineError, iso, write_json
 
 
-def run(ctx, make_html=False) -> dict:
+def run(ctx, make_html=False, make_pdf=False) -> dict:
     summary = {"as_of": iso(ctx.as_of)}
     summary["health"] = ingest.run(ctx)
     summary["normalize"] = normalize.run(ctx)
@@ -28,6 +28,6 @@ def run(ctx, make_html=False) -> dict:
     else:
         summary["drafts"] = {"new": [], "skipped_stale": [], "note": "skipped: scoring failed (fail-closed)"}
     summary["expired"] = gate.expire(ctx)
-    summary["report"] = report.run(ctx, make_html=make_html)
+    summary["report"] = report.run(ctx, make_html=make_html, make_pdf=make_pdf)
     write_json(ctx.path("heartbeat.json"), {"last_run_finished": iso(ctx.as_of), "scoring": summary["scoring"]})
     return summary

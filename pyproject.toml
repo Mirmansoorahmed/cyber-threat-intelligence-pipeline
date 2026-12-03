@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cti-pipeline"
-version = "0.1.0"
+version = "0.2.0"
 description = "Cyber Threat Intelligence Pipeline: public feeds to reviewed detections and a weekly Lagebild (lab)"
 authors = [{ name = "Mir Mansoor Ahmed" }]
 requires-python = ">=3.10"
@@ -19,12 +19,13 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+pdf = ["weasyprint>=60"]
 
 [project.scripts]
 cti = "cti.cli:main"
 
 [tool.setuptools]
-packages = ["cti"]
+packages = ["cti", "cti.adapters"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

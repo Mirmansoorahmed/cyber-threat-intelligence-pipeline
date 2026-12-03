@@ -7,7 +7,7 @@ import os
 import shutil
 from datetime import timedelta
 
-from . import gate, handoff, itsm, pipeline, report
+from . import gate, handoff, itsm, pipeline, push, report
 from .common import Context, PipelineError, parse_time, read_json, settings
 from .cli import print_run
 
@@ -71,6 +71,8 @@ def main(work_root, llm_replay=True):
     attempt(ctx, broad, "accept", "j.becker")
     attempt(ctx, tight, "accept", "j.becker", "tight parent-child pair; ship disabled for one week")
     attempt(ctx, find(ctx, rule="watchlist_ip"), "accept", "j.becker", "two C2 IPs from LabLoader")
+    attempt(ctx, find(ctx, rule="proc_creation_win_certutil_download"), "accept", "j.becker",
+            "SigmaHQ community rule, authors kept (DRL 1.1)")
     attempt(ctx, find(ctx, kind="exposure", text="Connect Secure"), "accept", "s.yilmaz", "VPN gateway, internet-facing")
     attempt(ctx, find(ctx, rule="lab_office_spawns_shell"), "reject", "j.becker", "already covered by an existing SOC rule")
 
@@ -84,16 +86,35 @@ def main(work_root, llm_replay=True):
     print("   " + (work / "rulepacks" / tight / "rule.spl").read_text().strip())
     for folder in handoff.run(ctx):
         print(f"  handoff pack {folder}: manifest verified = {handoff.verify(work / folder)}")
+    print("\n  Optional adapters, dry run (nothing is sent; no credentials needed):")
+    for line in push.run(ctx, live=False, env={}):
+        print("   " + line)
+    certutil = find(ctx, rule="proc_creation_win_certutil_download")
+    arm = read_json(work / "adapters" / "sentinel" / f"{certutil}.arm.json")["resources"][0]
+    print(f"  Sentinel ARM ({certutil}): kind={arm['kind']}, enabled={arm['properties']['enabled']}, "
+          f"severity={arm['properties']['severity']}, tactics={arm['properties']['tactics']}")
+    print("   description: " + arm["properties"]["description"][:150] + "...")
+    conf = (work / "adapters" / "splunk" / "savedsearches.conf").read_text(encoding="utf-8")
+    stanza = next(s for s in conf.split("\n\n") if certutil in s.splitlines()[0])
+    print("  Splunk stanza:\n   " + "\n   ".join(line[:110] for line in stanza.splitlines()[:4]))
+    print("  live mode with no credentials fails closed:")
+    for line in push.run(ctx, only=["servicenow"], live=True, env={}):
+        print("   " + line)
 
     say("ACT 4  Weekly Lagebild" + (" + LLM citation-check drill (replay text, no model)" if llm_replay else ""))
     if llm_replay:
         ctx.llm = "replay"
-    r = report.run(ctx, make_html=True)
+    r = report.run(ctx, make_html=True, make_pdf=True)
     ctx.llm = "off"
     text = (work / r["markdown"]).read_text(encoding="utf-8")
     snapshots.mkdir(parents=True, exist_ok=True)
     shutil.copy(work / r["markdown"], snapshots / "act4-lagebild.md")
     shutil.copy(work / r["html"], snapshots / "act4-lagebild.html")
+    if r.get("pdf"):
+        shutil.copy(work / r["pdf"], snapshots / "act4-lagebild.pdf")
+        print(f"  PDF rendered with WeasyPrint: {r['pdf']}")
+    else:
+        print(f"  PDF skipped: {r['pdf_error']}")
     for line in text.splitlines()[:16]:
         print("  | " + line)
     if llm_replay:

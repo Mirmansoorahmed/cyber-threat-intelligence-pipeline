@@ -1,0 +1,4 @@
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "OriginalFileName": "PowerShell.EXE", "CommandLine": "powershell.exe -File C:\\Tools\\export.ps1"}
+{"Host": "srv-0007", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "OriginalFileName": "PowerShell.EXE", "CommandLine": "powershell.exe -ExecutionPolicy remotesigned -enc JABwAGEAdABjAGgA"}
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "OriginalFileName": "PowerShell.EXE", "CommandLine": "powershell.exe Get-Content report.csv -Encoding UTF8"}
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\cmd.exe", "OriginalFileName": "Cmd.Exe", "CommandLine": "cmd.exe /c echo -enc JABh"}

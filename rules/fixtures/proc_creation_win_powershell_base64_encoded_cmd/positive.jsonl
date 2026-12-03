@@ -1,0 +1,3 @@
+{"Host": "wks-0412", "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "OriginalFileName": "PowerShell.EXE", "CommandLine": "powershell.exe -nop -w hidden -enc JABjAGwAaQBlAG4AdAA="}
+{"Host": "wks-0388", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "OriginalFileName": "pwsh.dll", "CommandLine": "pwsh.exe -e SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA"}
+{"Host": "wks-0390", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Users\\Public\\ps.exe", "OriginalFileName": "PowerShell.EXE", "CommandLine": "ps.exe -ENCOD JABzAD0A"}

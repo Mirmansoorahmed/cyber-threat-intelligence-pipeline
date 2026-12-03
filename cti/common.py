@@ -4,6 +4,7 @@ Nothing clever lives here on purpose. Each stage reads files and writes files.
 """
 import hashlib
 import json
+import os
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -11,7 +12,9 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("CTI_ROOT") or Path(__file__).resolve().parent.parent)
+if not (ROOT / "config").exists():  # installed without -e: use the repo folder you run from
+    ROOT = Path.cwd()
 NAMESPACE = uuid.UUID("2b0f6a52-1c8e-4c1a-9d1e-6c7f3a2b9e10")  # makes STIX ids repeatable
 
 

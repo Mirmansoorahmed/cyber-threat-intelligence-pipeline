@@ -7,13 +7,15 @@ Examples
   cti run --feed-down threatfox --fault itsm-down
   cti review list
   cti review accept D-1234abcd --by j.becker
+  cti push                                   # dry run: ServiceNow request, Sentinel ARM, Splunk conf
+  cti push --only servicenow --live          # really send (needs CTI_SN_* environment variables)
 """
 import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import gate, handoff, itsm, pipeline
+from . import gate, handoff, itsm, pipeline, push
 from .common import Context, PipelineError, parse_time, read_json, settings
 
 FAULTS = ["scorer", "cmdb-missing", "itsm-down", "siem-down"]
@@ -44,10 +46,14 @@ def print_run(summary):
         print(f"  expired drafts: {', '.join(summary['expired'])}")
     r = summary["report"]
     print(f"  Lagebild: {r['markdown']}  ({'DEGRADED' if r['degraded'] else 'OK'})")
+    if r.get("pdf"):
+        print(f"  Lagebild PDF: {r['pdf']}")
+    if r.get("pdf_error"):
+        print(f"  Lagebild PDF skipped: {r['pdf_error']}")
 
 
 def cmd_run(args):
-    print_run(pipeline.run(make_context(args), make_html=args.html))
+    print_run(pipeline.run(make_context(args), make_html=args.html, make_pdf=args.pdf))
 
 
 def cmd_review(args):
@@ -78,6 +84,11 @@ def cmd_handoff(args):
         print(f"handoff pack: {folder}")
 
 
+def cmd_push(args):
+    for line in push.run(make_context(args), only=args.only, live=args.live):
+        print("  " + line)
+
+
 def cmd_demo(args):
     from . import demo
     demo.main(Path(args.work).resolve(), llm_replay=not args.no_llm_check)
@@ -98,6 +109,7 @@ def main(argv=None):
     p.add_argument("--feed-down", action="append", help="simulate an outage of this source (repeatable)")
     p.add_argument("--llm", choices=["off", "ollama", "replay"], default="off", help="optional summary (default off)")
     p.add_argument("--html", action="store_true", help="also write the Lagebild as HTML")
+    p.add_argument("--pdf", action="store_true", help="also render the Lagebild as PDF (needs the [pdf] extra)")
     p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("review", help="human gate: list, accept, reject, tune")
@@ -115,6 +127,12 @@ def main(argv=None):
     p = sub.add_parser("handoff", help="write SOC Bench handoff packs for accepted rules")
     common(p)
     p.set_defaults(func=cmd_handoff)
+
+    p = sub.add_parser("push", help="optional adapters: ServiceNow, Sentinel, Splunk (dry run unless --live)")
+    common(p)
+    p.add_argument("--only", action="append", choices=list(push.ADAPTERS), help="only this adapter (repeatable)")
+    p.add_argument("--live", action="store_true", help="really send; tokens come from environment variables")
+    p.set_defaults(func=cmd_push)
 
     p = sub.add_parser("demo", help="the full offline demo, end to end")
     p.add_argument("--no-llm-check", action="store_true", help="skip the citation-check drill")

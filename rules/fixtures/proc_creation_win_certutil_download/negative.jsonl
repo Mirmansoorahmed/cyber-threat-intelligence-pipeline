@@ -1,0 +1,3 @@
+{"Host": "srv-0007", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "OriginalFileName": "CertUtil.exe", "CommandLine": "certutil.exe -hashfile C:\\Install\\agent.msi SHA256"}
+{"Host": "srv-0007", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "OriginalFileName": "CertUtil.exe", "CommandLine": "certutil.exe -urlcache * delete"}
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\curl.exe", "OriginalFileName": "curl.exe", "CommandLine": "curl.exe -o x.txt http://intranet.havelbogen-logistik.example/x.txt"}

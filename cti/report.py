@@ -4,7 +4,8 @@ The report always ships. If inputs are stale or missing, it says DEGRADED at the
 top and lists why. The optional LLM summary is added only after the citation
 check; if too many sentences fail, the plain (deterministic) text ships alone.
 
-Output: work/report/lagebild-<year>-W<week>.md (and .html with --html)
+Output: work/report/lagebild-<year>-W<week>.md (and .html with --html,
+.pdf with --pdf; the PDF needs the optional WeasyPrint extra: pip install -e ".[pdf]")
 """
 import html
 import json
@@ -180,10 +181,48 @@ def to_html(markdown_text: str, title: str) -> str:
             f"<style>{style}</style>\n" + "\n".join(body) + "\n")
 
 
-def run(ctx, make_html=False) -> dict:
+PRINT_CSS = """
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; font-family: "DejaVu Sans", sans-serif;
+  @top-left { content: "Lagebild: Havelbogen Logistik GmbH (fictional lab)"; font-size: 8pt; color: #6b7a90; }
+  @top-right { content: "TLP:CLEAR"; font-size: 8pt; color: #6b7a90; }
+  @bottom-left { content: "MITRE ATT&CK is a registered trademark of The MITRE Corporation."; font-size: 7pt; color: #6b7a90; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #6b7a90; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9.5pt; line-height: 1.4; color: #1b2a41; max-width: none; margin: 0; }
+h1 { font-size: 17pt; color: #0b2545; border-bottom: 2.5pt solid #e0a100; padding-bottom: 4pt; }
+h2 { font-size: 12.5pt; color: #0b2545; margin-top: 14pt; break-after: avoid; }
+h2:nth-of-type(2) { break-before: page; }
+h3 { font-size: 10.5pt; color: #13315c; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 4pt 0 8pt; }
+th { background: #0b2545; color: #fff; text-align: left; }
+td, th { border: 0.5pt solid #c9d1dc; padding: 2pt 4pt; vertical-align: top; overflow-wrap: break-word; }
+td:first-child, th:first-child { white-space: nowrap; }
+tr { break-inside: avoid; }
+code { font-size: 7.5pt; overflow-wrap: anywhere; }
+"""
+
+
+def to_pdf(html_text: str, path):
+    """Render the HTML Lagebild to PDF with WeasyPrint (a real layout engine, optional extra)."""
+    try:
+        from weasyprint import CSS, HTML
+    except Exception as error:  # ImportError, or missing system libraries (Pango)
+        raise RuntimeError(f"PDF needs WeasyPrint (pip install -e \".[pdf]\"): {error}") from error
+    path.parent.mkdir(parents=True, exist_ok=True)
+    HTML(string=html_text).write_pdf(str(path), stylesheets=[CSS(string=PRINT_CSS)])
+    return path
+
+
+def run(ctx, make_html=False, make_pdf=False) -> dict:
     text, name = build(ctx)
     path = write_text(ctx.path("report", f"{name}.md"), text)
     result = {"markdown": str(path.relative_to(ctx.work)), "degraded": "**Status: DEGRADED**" in text}
+    if make_html or make_pdf:
+        page = to_html(text, name)
     if make_html:
-        result["html"] = str(write_text(ctx.path("report", f"{name}.html"), to_html(text, name)).relative_to(ctx.work))
+        result["html"] = str(write_text(ctx.path("report", f"{name}.html"), page).relative_to(ctx.work))
+    if make_pdf:  # the Markdown report always ships; a PDF problem is reported, never fatal
+        try:
+            result["pdf"] = str(to_pdf(page, ctx.path("report", f"{name}.pdf")).relative_to(ctx.work))
+        except RuntimeError as error:
+            result["pdf_error"] = str(error)
     return result

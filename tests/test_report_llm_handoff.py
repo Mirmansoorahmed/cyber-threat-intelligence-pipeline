@@ -1,3 +1,4 @@
+import pytest
 import json
 
 from cti import citations, gate, handoff, report
@@ -91,3 +92,22 @@ def test_handoff_pack_has_contract_files_and_verifies(first_run):
     assert handoff.verify(folder)
     (folder / "rule.kql").write_text("tampered")
     assert not handoff.verify(folder)
+
+
+def test_lagebild_pdf_renders_with_weasyprint(first_run):
+    pytest.importorskip("weasyprint")
+    ctx, _ = first_run
+    result = report.run(ctx, make_pdf=True)
+    pdf = ctx.work / result["pdf"]
+    assert pdf.read_bytes()[:5] == b"%PDF-" and pdf.stat().st_size > 10_000
+
+
+def test_pdf_problem_never_stops_the_markdown_report(first_run, monkeypatch):
+    ctx, _ = first_run
+
+    def broken(*a, **k):
+        raise RuntimeError("PDF needs WeasyPrint")
+    monkeypatch.setattr(report, "to_pdf", broken)
+    result = report.run(ctx, make_pdf=True)
+    assert "pdf" not in result and "WeasyPrint" in result["pdf_error"]
+    assert (ctx.work / result["markdown"]).exists()

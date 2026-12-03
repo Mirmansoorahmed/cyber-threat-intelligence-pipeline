@@ -16,6 +16,7 @@ PLAYBOOK = """# Playbook: {title}
 
 Draft {draft_id}, accepted by {by} ({role}) at {at}.
 ATT&CK: {techniques}
+Rule origin: {origin}. Rule author(s): {author}.{source}
 
 1. Confirm the alert: open the matching events in {siem}. Check host, user and parent process.
 2. Scope: search the same value or pattern over the last 7 days.
@@ -36,6 +37,9 @@ def ticket_for(draft: dict) -> dict:
         "approved_by": draft["decided_by"], "approver_role": draft["role"], "approved_at": draft["decided_at"],
         "stix_refs": draft["stix_refs"], "techniques": draft["techniques"],
         "assets": draft.get("assets", []),
+        "cves": draft.get("cves", []),
+        "asset_owner": draft.get("asset_owner"), "score": draft.get("score"),
+        "rule_author": draft.get("author"), "rule_origin": draft.get("origin"), "rule_source": draft.get("source_url"),
         "rule_pack": None if exposure else f"rulepacks/{draft['draft_id']}",
         "note": draft.get("note", ""),
     }
@@ -50,7 +54,8 @@ def write_rule_pack(ctx, draft: dict) -> str:
     write_text(pack / "playbook.md", PLAYBOOK.format(
         title=draft["title"], draft_id=draft["draft_id"], by=draft["decided_by"], role=draft["role"],
         at=draft["decided_at"], techniques=", ".join(draft["techniques"]) or "unmapped",
-        siem=settings()["siem_name"]))
+        siem=settings()["siem_name"], origin=draft.get("origin", "lab"), author=draft.get("author") or "unknown",
+        source=f"\nSource: {draft['source_url']} (Detection Rule License 1.1)" if draft.get("source_url") else ""))
     return str(pack.relative_to(ctx.work))
 
 

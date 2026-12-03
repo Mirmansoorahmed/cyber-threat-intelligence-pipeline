@@ -1,0 +1,23 @@
+# Community Sigma rules imported from SigmaHQ, unchanged (byte-for-byte).
+# Licence: Detection Rule License (DRL) 1.1, https://github.com/SigmaHQ/Detection-Rule-License
+# DRL 1.1 asks us to keep the rule authors, a link to the rule and the licence when we
+# share the rules, and to keep the authors in alert messages based on matches.
+# The pipeline copies "author" and "source_url" into every draft, ticket, playbook,
+# Sentinel description and Splunk description built from these rules.
+# tests/test_sigmahq.py checks the sha256 below, so a local edit is caught.
+licence: DRL-1.1
+licence_url: https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md
+upstream_repo: https://github.com/SigmaHQ/sigma
+upstream_commit: 9688134317a26242bf6e3a1a047e2a4451fcd648
+imported_on: "2026-12-03"
+rules:
+  - file: proc_creation_win_powershell_base64_encoded_cmd.yml
+    upstream_path: rules/windows/process_creation/proc_creation_win_powershell_base64_encoded_cmd.yml
+    source_url: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_powershell_base64_encoded_cmd.yml
+    sha256: aaa77a412c21e6e98226e130b58f552c9e1a758bb0ae16822225b2fbc284b10c
+    why: T1059.001 is in scope (LabLoader delivers encoded PowerShell)
+  - file: proc_creation_win_certutil_download.yml
+    upstream_path: rules/windows/process_creation/proc_creation_win_certutil_download.yml
+    source_url: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_certutil_download.yml
+    sha256: 1262c65c22592b28f2c63906462f07f9c0d95e8fa065405505d18979a5f278af
+    why: T1105 is in scope (payload download in the ThreatFox fixture)
