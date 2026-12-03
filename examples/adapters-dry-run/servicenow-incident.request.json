@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "url": "<CTI_SN_INSTANCE>/api/now/table/incident",
+  "headers": {
+    "Authorization": "<redacted>",
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "short_description": "Suspicious Download Via Certutil.EXE",
+    "description": "CTI pipeline ticket HLG-CTI-0B0B62 for draft D-e0b48a34.\nApproved by j.becker (approver) at 2026-12-03T11:00:00.000Z.\nATT&CK: T1105\nSTIX references: indicator--d8e9126e-a3b4-508a-a5da-32587e43a77f\nRule pack: rulepacks/D-e0b48a34 (ships disabled)\nRule author(s): Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems)\nRule source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_certutil_download.yml (Detection Rule License 1.1)\nReviewer note: SigmaHQ community rule, authors kept (DRL 1.1)",
+    "assignment_group": "SOC Detection Engineering",
+    "urgency": "2",
+    "impact": "2",
+    "correlation_id": "HLG-CTI-0B0B62",
+    "correlation_display": "CTI pipeline"
+  }
+}

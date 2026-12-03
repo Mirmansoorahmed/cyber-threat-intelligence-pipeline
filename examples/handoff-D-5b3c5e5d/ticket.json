@@ -15,6 +15,12 @@
     "T1059.001"
   ],
   "assets": [],
+  "cves": [],
+  "asset_owner": null,
+  "score": null,
+  "rule_author": "Mir Mansoor Ahmed",
+  "rule_origin": "lab",
+  "rule_source": null,
   "rule_pack": "rulepacks/D-5b3c5e5d",
   "note": "tight parent-child pair; ship disabled for one week",
   "status": "new"

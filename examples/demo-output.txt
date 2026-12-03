@@ -8,7 +8,7 @@ ACT 1  Thu 3 Dec 2026, 12:00 Berlin: weekly run on offline fixtures
   feed certbund   OK       age 4.0 h  
   STIX objects: 16, quarantined: 3
   scoring: ok
-  new drafts: 10
+  new drafts: 12
   Lagebild: report/lagebild-2026-W49.md  (OK)
 
   Top of the relevance list (reason per point):
@@ -40,13 +40,15 @@ ACT 1  Thu 3 Dec 2026, 12:00 Berlin: weekly run on offline fixtures
 ========================================================================
 ACT 2  Human gate: only approver j.becker or deputy s.yilmaz may decide
 ========================================================================
-  D-7041db07  awaiting-review exposure  Patch or mitigate CVE-2026-124194 Microsoft Office
-  D-958e9b00  awaiting-review exposure  Patch or mitigate CVE-2026-111357 Ivanti Connect Secure
-  D-ea6ca0f6  awaiting-review exposure  Patch or mitigate CVE-2026-123158 OpenBSD OpenSSH
-  D-f6b62f19  awaiting-review exposure  Patch or mitigate CVE-2025-42884 SAP NetWeaver
-  D-ff1ba268  awaiting-review exposure  Patch or mitigate CVE-2026-123890 Broadcom VMware vCenter
+  D-1daeafb3  awaiting-review exposure  Patch or mitigate 1 exploited vulnerability on vc-01 (HLG-0003): Broadcom VMware vCenter
+  D-59eb688f  awaiting-review exposure  Patch or mitigate 1 exploited vulnerability on vpn-gw-01 (HLG-0001): Ivanti Connect Secure
+  D-7a38f06b  awaiting-review exposure  Patch or mitigate 1 exploited vulnerability on wks-fleet-office (HLG-0004): Microsoft Office
+  D-7b8d1d91  awaiting-review exposure  Patch or mitigate 1 exploited vulnerability on sap-erp-01 (HLG-0002): SAP NetWeaver
+  D-85bb6adf  awaiting-review exposure  Patch or mitigate 1 exploited vulnerability on jump-01 (HLG-0005): OpenBSD OpenSSH
   D-22e6c4c1  blocked         sigma     Any encoded PowerShell command
   D-5b3c5e5d  awaiting-review sigma     Encoded PowerShell started by an Office application
+  D-c0219074  awaiting-review sigma     Suspicious Encoded PowerShell Command Line
+  D-e0b48a34  awaiting-review sigma     Suspicious Download Via Certutil.EXE
   D-e39b8b5e  awaiting-review sigma     Office application starts a script host or shell
   D-682e6ac1  awaiting-review watchlist CTI watchlist: ip indicators (week of 2026-12-03)
   D-f232caab  awaiting-review watchlist CTI watchlist: domain indicators (week of 2026-12-03)
@@ -56,15 +58,17 @@ ACT 2  Human gate: only approver j.becker or deputy s.yilmaz may decide
   j.becker   accept D-22e6c4c1 -> refused: D-22e6c4c1 is blocked (fixture test failed: 0 missed positive(s), 1 negative(s) matched)
   j.becker   accept D-5b3c5e5d -> accepted; ticket HLG-CTI-268D61 sent; SIEM exported to SOC detection repo (disabled; SOC enables)
   j.becker   accept D-682e6ac1 -> accepted; ticket HLG-CTI-0B2401 sent; SIEM exported to SOC detection repo (disabled; SOC enables)
-  s.yilmaz   accept D-958e9b00 -> accepted; ticket HLG-CTI-941F9B sent
+  j.becker   accept D-e0b48a34 -> accepted; ticket HLG-CTI-0B0B62 sent; SIEM exported to SOC detection repo (disabled; SOC enables)
+  s.yilmaz   accept D-59eb688f -> accepted; ticket HLG-CTI-B459C4 sent
   j.becker   reject D-e39b8b5e -> rejected
 
 ========================================================================
 ACT 3  ITSM outbox, rule pack, SOC Bench handoff
 ========================================================================
+  HLG-CTI-0B0B62  detection-rule         -> SOC Detection Engineering: Suspicious Download Via Certutil.EXE
   HLG-CTI-0B2401  detection-rule         -> SOC Detection Engineering: CTI watchlist: ip indicators (week of 2026-12-03)
   HLG-CTI-268D61  detection-rule         -> SOC Detection Engineering: Encoded PowerShell started by an Office application
-  HLG-CTI-941F9B  vulnerability-exposure -> Vulnerability Management: Patch or mitigate CVE-2026-111357 Ivanti Connect Secure
+  HLG-CTI-B459C4  vulnerability-exposure -> Vulnerability Management: Patch or mitigate 1 exploited vulnerability on vpn-gw-01 (HLG-0001): Ivanti Connect Secure
 
   KQL for Sentinel (rule pack D-5b3c5e5d):
    DeviceProcessEvents
@@ -72,11 +76,34 @@ ACT 3  ITSM outbox, rule pack, SOC Bench handoff
   SPL for the Splunk lab:
    ParentImage IN ("*\\WINWORD.EXE", "*\\EXCEL.EXE") Image="*\\powershell.exe" CommandLine IN ("* -enc *", "* -EncodedCommand *")
   handoff pack handoff/2026-12-03/D-5b3c5e5d: manifest verified = True
+  handoff pack handoff/2026-12-03/D-e0b48a34: manifest verified = True
   handoff pack handoff/2026-12-03/D-682e6ac1: manifest verified = True
+
+  Optional adapters, dry run (nothing is sent; no credentials needed):
+   servicenow HLG-CTI-0B0B62: dry-run
+   servicenow HLG-CTI-0B2401: dry-run
+   servicenow HLG-CTI-268D61: dry-run
+   servicenow HLG-CTI-B459C4: dry-run
+   sentinel D-5b3c5e5d: dry-run (enabled=false)
+   sentinel D-e0b48a34: dry-run (enabled=false)
+   sentinel D-682e6ac1: dry-run (enabled=false)
+   splunk D-5b3c5e5d: dry-run (disabled = 1)
+   splunk D-e0b48a34: dry-run (disabled = 1)
+   splunk D-682e6ac1: dry-run (disabled = 1)
+  Sentinel ARM (D-e0b48a34): kind=Scheduled, enabled=False, severity=Medium, tactics=['CommandAndControl']
+   description: CTI pipeline draft D-e0b48a34, accepted by j.becker (approver). Rule origin: SigmaHQ (DRL 1.1). Rule author(s): Florian Roth (Nextron Systems), Jonhna...
+  Splunk stanza:
+   [CTI - Suspicious Download Via Certutil.EXE (D-e0b48a34)]
+   search = Image="*\\certutil.exe" OR OriginalFileName="CertUtil.exe" CommandLine IN ("*urlcache *", "*verifyctl
+   description = CTI pipeline draft D-e0b48a34, accepted by j.becker. Rule author(s): Florian Roth (Nextron Syste
+   disabled = 1
+  live mode with no credentials fails closed:
+   servicenow: FAILED, nothing marked as sent (live mode needs environment variable(s): CTI_SN_INSTANCE, CTI_SN_TOKEN)
 
 ========================================================================
 ACT 4  Weekly Lagebild + LLM citation-check drill (replay text, no model)
 ========================================================================
+  PDF rendered with WeasyPrint: report/lagebild-2026-W49.pdf
   | # Lagebild KW 49/2026: Havelbogen Logistik GmbH (fictional lab)
   | 
   | As of 03 Dec 2026, 12:00 (Europe/Berlin). Audience: CISO, SOC lead, ISMS owner.
@@ -110,10 +137,10 @@ ACT 5  Sat 5 Dec: ThreatFox down, ITSM down, SIEM side down
   new drafts: 1; no draft for 3 item(s) from stale sources
   Lagebild: report/lagebild-2026-W49.md  (DEGRADED)
   new draft D-7cce8bcd: CTI watchlist: domain indicators (week of 2026-12-05) (built from fresh sources only)
-  s.yilmaz   accept D-f6b62f19 -> accepted; ticket HLG-CTI-A8E9D0 pending (ITSM unreachable, held in outbox)
+  s.yilmaz   accept D-7b8d1d91 -> accepted; ticket HLG-CTI-411824 pending (ITSM unreachable, held in outbox)
   j.becker   accept D-7cce8bcd -> accepted; ticket HLG-CTI-1E6968 pending (ITSM unreachable, held in outbox); SIEM export pending (SIEM side unreachable)
   ITSM and SIEM are back -> cti itsm-retry
-  sent after retry: rule pack D-7cce8bcd exported, ticket HLG-CTI-1E6968 sent, ticket HLG-CTI-A8E9D0 sent
+  sent after retry: rule pack D-7cce8bcd exported, ticket HLG-CTI-1E6968 sent, ticket HLG-CTI-411824 sent
 
 ========================================================================
 ACT 6  Sat 5 Dec: CMDB export missing -> fail-closed
@@ -137,9 +164,9 @@ ACT 7  Fri 11 Dec: drafts nobody reviewed expire, never auto-accepted
   STIX objects: 16, quarantined: 3
   scoring: ok
   new drafts: 0; no draft for 9 item(s) from stale sources
-  expired drafts: D-7041db07, D-ea6ca0f6, D-ff1ba268, D-f232caab
+  expired drafts: D-1daeafb3, D-7a38f06b, D-85bb6adf, D-c0219074, D-f232caab
   Lagebild: report/lagebild-2026-W50.md  (DEGRADED)
-  j.becker   accept D-ff1ba268 -> refused: D-ff1ba268 is already expired
+  j.becker   accept D-1daeafb3 -> refused: D-1daeafb3 is already expired
   decision log hash chain intact: True
 
 All outputs: work/demo

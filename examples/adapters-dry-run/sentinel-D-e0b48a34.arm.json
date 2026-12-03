@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workspace": {
+      "type": "string",
+      "metadata": {
+        "description": "Sentinel workspace name"
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.SecurityInsights/alertRules",
+      "apiVersion": "2025-09-01",
+      "name": "865150f4-8b34-5e50-93f2-71afdcf24a66",
+      "scope": "[concat('Microsoft.OperationalInsights/workspaces/', parameters('workspace'))]",
+      "kind": "Scheduled",
+      "properties": {
+        "displayName": "CTI: Suspicious Download Via Certutil.EXE",
+        "description": "CTI pipeline draft D-e0b48a34, accepted by j.becker (approver). Rule origin: SigmaHQ (DRL 1.1). Rule author(s): Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems). Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_certutil_download.yml (Detection Rule License 1.1). Created disabled; the SOC enables it after one week of review.",
+        "severity": "Medium",
+        "enabled": false,
+        "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\certutil.exe\" or ProcessVersionInfoOriginalFileName =~ \"CertUtil.exe\") and (ProcessCommandLine contains \"urlcache \" or ProcessCommandLine contains \"verifyctl \" or ProcessCommandLine contains \"URL \") and ProcessCommandLine contains \"http\"",
+        "queryFrequency": "PT1H",
+        "queryPeriod": "PT1H",
+        "triggerOperator": "GreaterThan",
+        "triggerThreshold": 0,
+        "suppressionDuration": "PT5H",
+        "suppressionEnabled": false,
+        "tactics": [
+          "CommandAndControl"
+        ],
+        "techniques": [
+          "T1105"
+        ]
+      }
+    }
+  ]
+}

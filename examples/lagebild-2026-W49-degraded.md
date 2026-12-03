@@ -16,14 +16,16 @@ As of 05 Dec 2026, 12:00 (Europe/Berlin). Audience: CISO, SOC lead, ISMS owner.
 
 ## Decisions and tickets
 
-- `D-958e9b00` **accepted**: Patch or mitigate CVE-2026-111357 Ivanti Connect Secure by s.yilmaz (deputy); ticket HLG-CTI-941F9B: sent
-- `D-f6b62f19` **accepted**: Patch or mitigate CVE-2025-42884 SAP NetWeaver by s.yilmaz (deputy); ticket HLG-CTI-A8E9D0: sent (after retry)
+- `D-59eb688f` **accepted**: Patch or mitigate 1 exploited vulnerability on vpn-gw-01 (HLG-0001): Ivanti Connect Secure by s.yilmaz (deputy); ticket HLG-CTI-B459C4: sent
+- `D-7b8d1d91` **accepted**: Patch or mitigate 1 exploited vulnerability on sap-erp-01 (HLG-0002): SAP NetWeaver by s.yilmaz (deputy); ticket HLG-CTI-411824: sent (after retry)
 - `D-5b3c5e5d` **accepted**: Encoded PowerShell started by an Office application by j.becker (approver); ticket HLG-CTI-268D61: sent; SIEM: exported to SOC detection repo (disabled; SOC enables)
+- `D-e0b48a34` **accepted**: Suspicious Download Via Certutil.EXE by j.becker (approver); ticket HLG-CTI-0B0B62: sent; SIEM: exported to SOC detection repo (disabled; SOC enables)
 - `D-682e6ac1` **accepted**: CTI watchlist: ip indicators (week of 2026-12-03) by j.becker (approver); ticket HLG-CTI-0B2401: sent; SIEM: exported to SOC detection repo (disabled; SOC enables)
 - `D-7cce8bcd` **accepted**: CTI watchlist: domain indicators (week of 2026-12-05) by j.becker (approver); ticket HLG-CTI-1E6968: sent (after retry); SIEM: exported to SOC detection repo (disabled; SOC enables) (after retry)
-- `D-7041db07` **awaiting-review**: Patch or mitigate CVE-2026-124194 Microsoft Office, expires 2026-12-10
-- `D-ea6ca0f6` **awaiting-review**: Patch or mitigate CVE-2026-123158 OpenBSD OpenSSH, expires 2026-12-10
-- `D-ff1ba268` **awaiting-review**: Patch or mitigate CVE-2026-123890 Broadcom VMware vCenter, expires 2026-12-10
+- `D-1daeafb3` **awaiting-review**: Patch or mitigate 1 exploited vulnerability on vc-01 (HLG-0003): Broadcom VMware vCenter, expires 2026-12-10
+- `D-7a38f06b` **awaiting-review**: Patch or mitigate 1 exploited vulnerability on wks-fleet-office (HLG-0004): Microsoft Office, expires 2026-12-10
+- `D-85bb6adf` **awaiting-review**: Patch or mitigate 1 exploited vulnerability on jump-01 (HLG-0005): OpenBSD OpenSSH, expires 2026-12-10
+- `D-c0219074` **awaiting-review**: Suspicious Encoded PowerShell Command Line, expires 2026-12-10
 - `D-f232caab` **awaiting-review**: CTI watchlist: domain indicators (week of 2026-12-03), expires 2026-12-10
 - `D-e39b8b5e` **rejected**: Office application starts a script host or shell by j.becker: already covered by an existing SOC rule
 - `D-22e6c4c1` **blocked**: Any encoded PowerShell command: fixture test failed: 0 missed positive(s), 1 negative(s) matched
@@ -75,13 +77,15 @@ Nothing is enabled in the SIEM by this pipeline. Accepted rules ship disabled; t
 
 | Draft | Kind | Status | Compiled (KQL+SPL) | Fixtures (pos/neg, missed, false hits) |
 |---|---|---|---|---|
-| `D-7041db07` | exposure | awaiting-review | n/a | n/a |
-| `D-958e9b00` | exposure | accepted | n/a | n/a |
-| `D-ea6ca0f6` | exposure | awaiting-review | n/a | n/a |
-| `D-f6b62f19` | exposure | accepted | n/a | n/a |
-| `D-ff1ba268` | exposure | awaiting-review | n/a | n/a |
+| `D-1daeafb3` | exposure | awaiting-review | n/a | n/a |
+| `D-59eb688f` | exposure | accepted | n/a | n/a |
+| `D-7a38f06b` | exposure | awaiting-review | n/a | n/a |
+| `D-7b8d1d91` | exposure | accepted | n/a | n/a |
+| `D-85bb6adf` | exposure | awaiting-review | n/a | n/a |
 | `D-22e6c4c1` | sigma | blocked | yes | 1/2, 0, 1 |
 | `D-5b3c5e5d` | sigma | accepted | yes | 1/2, 0, 0 |
+| `D-c0219074` | sigma | awaiting-review | yes | 3/4, 0, 0 |
+| `D-e0b48a34` | sigma | accepted | yes | 2/3, 0, 0 |
 | `D-e39b8b5e` | sigma | rejected | yes | 1/2, 0, 0 |
 | `D-682e6ac1` | watchlist | accepted | yes | 2/1, 0, 0 |
 | `D-7cce8bcd` | watchlist | accepted | yes | 1/1, 0, 0 |

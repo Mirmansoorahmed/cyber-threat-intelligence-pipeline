@@ -2,6 +2,7 @@
 
 Draft D-5b3c5e5d, accepted by j.becker (approver) at 2026-12-03T11:00:00.000Z.
 ATT&CK: T1059.001
+Rule origin: lab. Rule author(s): Mir Mansoor Ahmed.
 
 1. Confirm the alert: open the matching events in Microsoft Sentinel (production); Splunk is lab only. Check host, user and parent process.
 2. Scope: search the same value or pattern over the last 7 days.
