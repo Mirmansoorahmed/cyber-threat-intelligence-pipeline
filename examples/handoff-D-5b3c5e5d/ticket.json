@@ -1,0 +1,21 @@
+{
+  "ticket_id": "HLG-CTI-268D61",
+  "type": "detection-rule",
+  "assignment_group": "SOC Detection Engineering",
+  "short_description": "Encoded PowerShell started by an Office application",
+  "draft_id": "D-5b3c5e5d",
+  "approved_by": "j.becker",
+  "approver_role": "approver",
+  "approved_at": "2026-12-03T11:00:00.000Z",
+  "stix_refs": [
+    "indicator--e2a1b909-a12c-5b1c-80ae-ad6d8e10a307",
+    "indicator--e39678fe-6863-5345-9922-e72b455fe30e"
+  ],
+  "techniques": [
+    "T1059.001"
+  ],
+  "assets": [],
+  "rule_pack": "rulepacks/D-5b3c5e5d",
+  "note": "tight parent-child pair; ship disabled for one week",
+  "status": "new"
+}

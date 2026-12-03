@@ -1,0 +1,8 @@
+asset_id,name,vendor,product,version,platform,internet_facing,criticality,owner
+HLG-0001,vpn-gw-01,Ivanti,Connect Secure,22.7,appliance,yes,3,Network Team
+HLG-0002,sap-erp-01,SAP,NetWeaver,7.50,linux,no,3,SAP Basis
+HLG-0003,vc-01,Broadcom,VMware vCenter,8.0,appliance,no,3,Infrastructure
+HLG-0004,wks-fleet-office,Microsoft,Office,2021,windows,no,2,Workplace
+HLG-0005,jump-01,OpenBSD,OpenSSH,9.6,linux,no,2,Infrastructure
+HLG-0006,wks-fleet-win11,Microsoft,Windows 11,23H2,windows,no,2,Workplace
+HLG-0007,tms-web-01,Microsoft,IIS,10.0,windows,yes,2,Transport IT

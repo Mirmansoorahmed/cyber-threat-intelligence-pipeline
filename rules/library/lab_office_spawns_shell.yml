@@ -1,0 +1,27 @@
+title: Office application starts a script host or shell
+id: 0b4a7a52-7d33-4c1e-9b0a-2f7e1c3d0003
+status: experimental
+description: Word or Excel starts cmd, wscript or mshta, a common step after a phishing link delivers a document. Lab-authored rule.
+author: Mir Mansoor Ahmed
+tags:
+  - attack.initial-access
+  - attack.t1566.002
+  - attack.t1203
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\mshta.exe'
+  filter_printing:
+    CommandLine|contains: 'print-helper.cmd'
+  condition: selection and not filter_printing
+falsepositives:
+  - The lab print helper macro (filtered)
+level: high

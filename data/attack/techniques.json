@@ -1,0 +1,10 @@
+{
+  "_note": "Small subset of MITRE ATT&CK Enterprise technique IDs and names, typed by hand for this lab. MITRE ATT&CK is a registered trademark of The MITRE Corporation; see https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
+  "T1190": {"name": "Exploit Public-Facing Application", "tactic": "initial-access"},
+  "T1203": {"name": "Exploitation for Client Execution", "tactic": "execution"},
+  "T1210": {"name": "Exploitation of Remote Services", "tactic": "lateral-movement"},
+  "T1566.002": {"name": "Phishing: Spearphishing Link", "tactic": "initial-access"},
+  "T1059.001": {"name": "Command and Scripting Interpreter: PowerShell", "tactic": "execution"},
+  "T1071.001": {"name": "Application Layer Protocol: Web Protocols", "tactic": "command-and-control"},
+  "T1105": {"name": "Ingress Tool Transfer", "tactic": "command-and-control"}
+}

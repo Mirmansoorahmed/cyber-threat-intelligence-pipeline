@@ -1,0 +1,2 @@
+{"Host": "wks-0412", "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c C:\\Office\\print-helper.cmd"}
+{"Host": "wks-0412", "ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe"}

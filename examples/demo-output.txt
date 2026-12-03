@@ -1,0 +1,145 @@
+
+========================================================================
+ACT 1  Thu 3 Dec 2026, 12:00 Berlin: weekly run on offline fixtures
+========================================================================
+  feed cisa_kev   OK       age 4.0 h  
+  feed threatfox  OK       age 4.0 h  
+  feed misp_open  OK       age 4.0 h  
+  feed certbund   OK       age 4.0 h  
+  STIX objects: 16, quarantined: 3
+  scoring: ok
+  new drafts: 10
+  Lagebild: report/lagebild-2026-W49.md  (OK)
+
+  Top of the relevance list (reason per point):
+    95  CVE-2026-111357 Ivanti Connect Secure
+         +40  Ivanti Connect Secure is in the CMDB (HLG-0001)
+         +20  at least one matching asset is internet-facing
+         +15  a matching asset has criticality 3 (highest)
+         +15  listed in CISA KEV: exploited in the wild
+         +5   also named in CERT-Bund advisory LAB-CB-2026-0141
+    80  CVE-2025-42884 SAP NetWeaver
+         +40  SAP NetWeaver is in the CMDB (HLG-0002)
+         +15  a matching asset has criticality 3 (highest)
+         +15  listed in CISA KEV: exploited in the wild
+         +5   also named in CERT-Bund advisory LAB-CB-2026-0188
+         +5   added to KEV in the last 30 days
+    75  CVE-2026-123890 Broadcom VMware vCenter
+         +40  Broadcom VMware vCenter is in the CMDB (HLG-0003)
+         +15  a matching asset has criticality 3 (highest)
+         +15  listed in CISA KEV: exploited in the wild
+         +5   added to KEV in the last 30 days
+
+  Kept but not in scope: 35  ip:port 203.0.113.200 (targets macos, not in the estate)
+
+  Quarantine:
+   threatfox: 999.12.4.1:443 -> malformed: '999.12.4.1' does not appear to be an IPv4 or IPv6 address
+   threatfox: 10.20.0.5:443 -> matches never-block list (own asset or resolver)
+   threatfox: mail.havelbogen-logistik.example -> matches never-block list (own asset or resolver)
+
+========================================================================
+ACT 2  Human gate: only approver j.becker or deputy s.yilmaz may decide
+========================================================================
+  D-7041db07  awaiting-review exposure  Patch or mitigate CVE-2026-124194 Microsoft Office
+  D-958e9b00  awaiting-review exposure  Patch or mitigate CVE-2026-111357 Ivanti Connect Secure
+  D-ea6ca0f6  awaiting-review exposure  Patch or mitigate CVE-2026-123158 OpenBSD OpenSSH
+  D-f6b62f19  awaiting-review exposure  Patch or mitigate CVE-2025-42884 SAP NetWeaver
+  D-ff1ba268  awaiting-review exposure  Patch or mitigate CVE-2026-123890 Broadcom VMware vCenter
+  D-22e6c4c1  blocked         sigma     Any encoded PowerShell command
+  D-5b3c5e5d  awaiting-review sigma     Encoded PowerShell started by an Office application
+  D-e39b8b5e  awaiting-review sigma     Office application starts a script host or shell
+  D-682e6ac1  awaiting-review watchlist CTI watchlist: ip indicators (week of 2026-12-03)
+  D-f232caab  awaiting-review watchlist CTI watchlist: domain indicators (week of 2026-12-03)
+
+  pipeline   accept D-5b3c5e5d -> refused: the pipeline cannot approve its own drafts
+  m.mueller  accept D-5b3c5e5d -> refused: m.mueller is not the approver (j.becker) or deputy (s.yilmaz)
+  j.becker   accept D-22e6c4c1 -> refused: D-22e6c4c1 is blocked (fixture test failed: 0 missed positive(s), 1 negative(s) matched)
+  j.becker   accept D-5b3c5e5d -> accepted; ticket HLG-CTI-268D61 sent; SIEM exported to SOC detection repo (disabled; SOC enables)
+  j.becker   accept D-682e6ac1 -> accepted; ticket HLG-CTI-0B2401 sent; SIEM exported to SOC detection repo (disabled; SOC enables)
+  s.yilmaz   accept D-958e9b00 -> accepted; ticket HLG-CTI-941F9B sent
+  j.becker   reject D-e39b8b5e -> rejected
+
+========================================================================
+ACT 3  ITSM outbox, rule pack, SOC Bench handoff
+========================================================================
+  HLG-CTI-0B2401  detection-rule         -> SOC Detection Engineering: CTI watchlist: ip indicators (week of 2026-12-03)
+  HLG-CTI-268D61  detection-rule         -> SOC Detection Engineering: Encoded PowerShell started by an Office application
+  HLG-CTI-941F9B  vulnerability-exposure -> Vulnerability Management: Patch or mitigate CVE-2026-111357 Ivanti Connect Secure
+
+  KQL for Sentinel (rule pack D-5b3c5e5d):
+   DeviceProcessEvents
+   | where (InitiatingProcessFolderPath endswith "\\WINWORD.EXE" or InitiatingProcessFolderPath endswith "\\EXCEL.EXE") and (FolderPath endswith "\\powershell.exe" and (ProcessCommandLine contains " -enc " or ProcessCommandLine contains " -EncodedCommand "))
+  SPL for the Splunk lab:
+   ParentImage IN ("*\\WINWORD.EXE", "*\\EXCEL.EXE") Image="*\\powershell.exe" CommandLine IN ("* -enc *", "* -EncodedCommand *")
+  handoff pack handoff/2026-12-03/D-5b3c5e5d: manifest verified = True
+  handoff pack handoff/2026-12-03/D-682e6ac1: manifest verified = True
+
+========================================================================
+ACT 4  Weekly Lagebild + LLM citation-check drill (replay text, no model)
+========================================================================
+  | # Lagebild KW 49/2026: Havelbogen Logistik GmbH (fictional lab)
+  | 
+  | As of 03 Dec 2026, 12:00 (Europe/Berlin). Audience: CISO, SOC lead, ISMS owner.
+  | 
+  | **Status: OK**
+  | 
+  | ## What matters to us this week
+  | 
+  | 1. **CVE-2026-111357 Ivanti Connect Secure**, score 95: Ivanti Connect Secure is in the CMDB (HLG-0001); at least one matching asset is internet-facing; a matching asset has criticality 3 (highest); listed in CISA KEV: exploited in the wild; also named in CERT-Bund advisory LAB-CB-2026-0141.
+  | 2. **CVE-2025-42884 SAP NetWeaver**, score 80: SAP NetWeaver is in the CMDB (HLG-0002); a matching asset has criticality 3 (highest); listed in CISA KEV: exploited in the wild; also named in CERT-Bund advisory LAB-CB-2026-0188; added to KEV in the last 30 days.
+  | 3. **CVE-2026-123890 Broadcom VMware vCenter**, score 75: Broadcom VMware vCenter is in the CMDB (HLG-0003); a matching asset has criticality 3 (highest); listed in CISA KEV: exploited in the wild; added to KEV in the last 30 days.
+  | 4. **ip:port 203.0.113.45**, score 70: targets windows, which runs in the estate (3 CMDB assets); command-and-control server; source confidence high; first seen in the last 7 days; seen in a second source (misp_open).
+  | 5. **CVE-2026-123158 OpenBSD OpenSSH**, score 68: OpenBSD OpenSSH is in the CMDB (HLG-0005); a matching asset has criticality 2; listed in CISA KEV: exploited in the wild; added to KEV in the last 30 days.
+  | 
+  | **Summary (replay text, no model; every sentence passed the citation check)**
+  | 
+
+  citation check: kept 3, dropped 2, used in report = True
+   dropped: "Attackers are certainly already inside the Havelbogen network." (no citation)
+   dropped: "CVE-2026-111357 has a score of 60 this week [vulnerability--5b9246f4-b" ('60' is not in the cited object)
+
+========================================================================
+ACT 5  Sat 5 Dec: ThreatFox down, ITSM down, SIEM side down
+========================================================================
+  feed cisa_kev   OK       age 52.0 h  
+  feed threatfox  STALE    age 52.0 h  feed unreachable (simulated outage); using last good cache; older than 24 h
+  feed misp_open  OK       age 52.0 h  
+  feed certbund   OK       age 52.0 h  
+  STIX objects: 16, quarantined: 3
+  scoring: ok
+  new drafts: 1; no draft for 3 item(s) from stale sources
+  Lagebild: report/lagebild-2026-W49.md  (DEGRADED)
+  new draft D-7cce8bcd: CTI watchlist: domain indicators (week of 2026-12-05) (built from fresh sources only)
+  s.yilmaz   accept D-f6b62f19 -> accepted; ticket HLG-CTI-A8E9D0 pending (ITSM unreachable, held in outbox)
+  j.becker   accept D-7cce8bcd -> accepted; ticket HLG-CTI-1E6968 pending (ITSM unreachable, held in outbox); SIEM export pending (SIEM side unreachable)
+  ITSM and SIEM are back -> cti itsm-retry
+  sent after retry: rule pack D-7cce8bcd exported, ticket HLG-CTI-1E6968 sent, ticket HLG-CTI-A8E9D0 sent
+
+========================================================================
+ACT 6  Sat 5 Dec: CMDB export missing -> fail-closed
+========================================================================
+  feed cisa_kev   OK       age 52.0 h  
+  feed threatfox  STALE    age 52.0 h  older than 24 h
+  feed misp_open  OK       age 52.0 h  
+  feed certbund   OK       age 52.0 h  
+  STIX objects: 16, quarantined: 3
+  scoring: failed: CMDB export missing
+  new drafts: 0; skipped: scoring failed (fail-closed)
+  Lagebild: report/lagebild-2026-W49.md  (DEGRADED)
+
+========================================================================
+ACT 7  Fri 11 Dec: drafts nobody reviewed expire, never auto-accepted
+========================================================================
+  feed cisa_kev   STALE    age 196.0 h  older than 72 h
+  feed threatfox  STALE    age 196.0 h  older than 24 h
+  feed misp_open  STALE    age 196.0 h  older than 72 h
+  feed certbund   STALE    age 196.0 h  older than 72 h
+  STIX objects: 16, quarantined: 3
+  scoring: ok
+  new drafts: 0; no draft for 9 item(s) from stale sources
+  expired drafts: D-7041db07, D-ea6ca0f6, D-ff1ba268, D-f232caab
+  Lagebild: report/lagebild-2026-W50.md  (DEGRADED)
+  j.becker   accept D-ff1ba268 -> refused: D-ff1ba268 is already expired
+  decision log hash chain intact: True
+
+All outputs: work/demo

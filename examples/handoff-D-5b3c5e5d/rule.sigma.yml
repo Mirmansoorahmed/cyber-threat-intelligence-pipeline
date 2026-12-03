@@ -1,0 +1,27 @@
+title: Encoded PowerShell started by an Office application
+id: 0b4a7a52-7d33-4c1e-9b0a-2f7e1c3d0001
+status: experimental
+description: Office (Word or Excel) starts PowerShell with an encoded command. Lab-authored rule for the Havelbogen case.
+author: Mir Mansoor Ahmed
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+  selection_child:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+  condition: selection_parent and selection_child
+falsepositives:
+  - Office add-ins that launch PowerShell (none known in the lab)
+level: high

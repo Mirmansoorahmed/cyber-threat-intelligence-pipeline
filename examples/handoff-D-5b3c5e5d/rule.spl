@@ -1,0 +1,1 @@
+ParentImage IN ("*\\WINWORD.EXE", "*\\EXCEL.EXE") Image="*\\powershell.exe" CommandLine IN ("* -enc *", "* -EncodedCommand *")

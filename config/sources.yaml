@@ -1,0 +1,33 @@
+# One entry per feed. "licence_status" is what we know today, not legal advice.
+sources:
+  - name: cisa_kev
+    title: CISA Known Exploited Vulnerabilities
+    kind: kev
+    fixture: data/fixtures/feeds/cisa_kev.json
+    live_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    max_age_hours: 72
+    licence: "CC0 1.0 (stated in the cisagov/kev-data repository)"
+    licence_status: clear
+  - name: threatfox
+    title: abuse.ch ThreatFox
+    kind: threatfox
+    fixture: data/fixtures/feeds/threatfox.json
+    live_url: https://threatfox-api.abuse.ch/api/v1/
+    live_needs_env: ABUSECH_AUTH_KEY
+    max_age_hours: 24
+    licence: "abuse.ch terms of use"
+    licence_status: "PENDING check; fixture is hand-made and fictional"
+  - name: misp_open
+    title: MISP open feed (event format)
+    kind: misp
+    fixture: data/fixtures/feeds/misp_feed.json
+    max_age_hours: 72
+    licence: "depends on the feed operator"
+    licence_status: "fixture is hand-made; pick a feed and check its licence before live use"
+  - name: certbund
+    title: BSI / CERT-Bund advisories
+    kind: certbund
+    fixture: data/fixtures/feeds/certbund.json
+    max_age_hours: 72
+    licence: "BSI terms; link and short quote only, never mirror"
+    licence_status: "fixture is synthetic; live fetch not built in v1"

@@ -1,0 +1,20 @@
+{
+  "format": "cti-handoff/1",
+  "created_at": "2026-12-03T11:00:00.000Z",
+  "draft_id": "D-5b3c5e5d",
+  "ticket_id": "HLG-CTI-268D61",
+  "techniques": [
+    "T1059.001"
+  ],
+  "files": {
+    "README.md": "e630a7c17cdef8b6379f95f006f8a3935efae930f114120ffa0f53f1fd4638e4",
+    "fixtures/negative.jsonl": "5dec8d82f999154b60afcf60203cb417008a6423e97b4900016d208a899f55b0",
+    "fixtures/positive.jsonl": "b544d26134e5dd9f4c04d8c531d76f8772c709f985fed91ca3c6e4a882e076cb",
+    "playbook.md": "363a8cc8159e9dccc16837d1798cfd4295d160ab99be7189c218b1bae887a5ee",
+    "rule.kql": "6473750f3ae1dc6fe456ced6dad76e32b67bc1808a0122a78f1ad42ecfe1bc48",
+    "rule.sigma.yml": "0597994a049dc9d06462541f43d51a89ba3f1f6386784ca1f7b50b2cf22c294e",
+    "rule.spl": "704bfcc3d1778b4643ce9e16eeab375f735802c80ee2cc0ce070bf91d9079346",
+    "stix-bundle.json": "695494b9bceb2ae2065a36cbd69f3ef82cdf95a13b968ccbc3342f844157153a",
+    "ticket.json": "05ccf5f74e6104a472017e1230adce4090309d138d9fa6390ea67dde8cb51b37"
+  }
+}

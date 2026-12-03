@@ -1,0 +1,7 @@
+{
+  "_note": "When each offline fixture was taken. Freshness is measured against these times in fixture mode.",
+  "cisa_kev": "2026-12-03T08:00:00+01:00",
+  "threatfox": "2026-12-03T08:00:00+01:00",
+  "misp_open": "2026-12-03T08:00:00+01:00",
+  "certbund": "2026-12-03T08:00:00+01:00"
+}

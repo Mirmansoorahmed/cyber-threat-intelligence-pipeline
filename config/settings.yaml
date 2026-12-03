@@ -1,0 +1,13 @@
+# Starting values. They are design parameters to tune, not measured results.
+timezone: Europe/Berlin
+demo_as_of: "2026-12-03T12:00:00+01:00"   # fixed time so the offline demo is repeatable
+relevance_cutoff: 50          # score at or above this is "in scope"
+cmdb_max_age_days: 30         # older CMDB export -> confidence "low"
+draft_expiry_days: 7          # drafts nobody reviews expire, never auto-accept
+indicator_valid_days: 30      # indicator valid_until = first_seen + this
+llm_max_drop_ratio: 0.5       # if more sentences fail the citation check, ship the plain report
+siem_name: Microsoft Sentinel (production); Splunk is lab only
+itsm_adapter: file            # "file" = JSON outbox. A ServiceNow adapter is not built in v1.
+ollama:
+  url: http://localhost:11434/api/generate
+  model: llama3.1:8b

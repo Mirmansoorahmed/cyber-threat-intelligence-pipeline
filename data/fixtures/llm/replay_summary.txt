@@ -1,0 +1,5 @@
+The VPN gateway vulnerability CVE-2026-111357 is the top item this week with a score of 95 [vulnerability--5b9246f4-b548-5bad-a107-e8bbb0c96b72].
+SAP NetWeaver is affected by CVE-2025-42884 and is listed in CISA KEV [vulnerability--789d09b7-51b8-51f8-8ac7-7a057038d137].
+The lab campaign Lieferavis uses supplier-themed lures and encoded PowerShell [report--d6bd33f2-9477-577c-98d7-6728eb97f538].
+Attackers are certainly already inside the Havelbogen network.
+CVE-2026-111357 has a score of 60 this week [vulnerability--5b9246f4-b548-5bad-a107-e8bbb0c96b72].

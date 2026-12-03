@@ -1,0 +1,19 @@
+title: Any encoded PowerShell command
+id: 0b4a7a52-7d33-4c1e-9b0a-2f7e1c3d0002
+status: experimental
+description: Every PowerShell start with an encoded command. Kept on purpose as a noisy example; software deployment tools do this daily.
+author: Mir Mansoor Ahmed
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: ' -enc '
+  condition: selection
+falsepositives:
+  - Software deployment agents
+level: medium

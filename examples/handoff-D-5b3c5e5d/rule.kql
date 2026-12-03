@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\WINWORD.EXE" or InitiatingProcessFolderPath endswith "\\EXCEL.EXE") and (FolderPath endswith "\\powershell.exe" and (ProcessCommandLine contains " -enc " or ProcessCommandLine contains " -EncodedCommand "))

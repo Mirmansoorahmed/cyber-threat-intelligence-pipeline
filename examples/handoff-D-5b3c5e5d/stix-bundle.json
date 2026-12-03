@@ -1,0 +1,65 @@
+{
+  "type": "bundle",
+  "id": "bundle--ecd35416-aa66-5a7e-96db-86cb637d9ce3",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e2a1b909-a12c-5b1c-80ae-ad6d8e10a307",
+      "created": "2026-12-01T21:14:02.000Z",
+      "modified": "2026-12-01T21:14:02.000Z",
+      "name": "ip:port 203.0.113.45",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '203.0.113.45']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-01T21:14:02Z",
+      "valid_until": "2026-12-31T21:14:02Z",
+      "x_also_seen_in": [
+        "misp_open"
+      ],
+      "x_attack_ids": [
+        "T1566.002",
+        "T1059.001"
+      ],
+      "x_campaign": "Lab campaign 'Lieferavis': supplier-themed lure, macro document, encoded PowerShell",
+      "x_confidence": 90,
+      "x_fetched_at": "2026-12-03T08:00:00+01:00",
+      "x_malware": "LabLoader (fictional)",
+      "x_platform": "windows",
+      "x_source": "threatfox",
+      "x_source_stale": false,
+      "x_threat_type": "botnet_cc",
+      "x_value": "203.0.113.45"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e39678fe-6863-5345-9922-e72b455fe30e",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "name": "domain lieferavis-portal.example",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'lieferavis-portal.example']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-02T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "x_attack_ids": [
+        "T1566.002",
+        "T1059.001"
+      ],
+      "x_campaign": "Lab campaign 'Lieferavis': supplier-themed lure, macro document, encoded PowerShell",
+      "x_fetched_at": "2026-12-03T08:00:00+01:00",
+      "x_platform": "windows",
+      "x_source": "misp_open",
+      "x_source_stale": false,
+      "x_threat_type": "campaign",
+      "x_value": "lieferavis-portal.example"
+    }
+  ]
+}

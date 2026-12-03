@@ -1,0 +1,3 @@
+# Hand-made mapping from ThreatFox threat_type to an ATT&CK technique (author's judgement).
+botnet_cc: [T1071.001]
+payload_delivery: [T1105]

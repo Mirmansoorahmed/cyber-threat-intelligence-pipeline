@@ -1,0 +1,13 @@
+{
+  "_snapshot_note": "Hand-made fixture in the shape of the abuse.ch ThreatFox API response. All values are fictional (documentation IP ranges, .example domains). Not copied from abuse.ch. Licence check for redistributing real abuse.ch data is pending.",
+  "query_status": "ok",
+  "data": [
+    {"id": "lab-tf-0001", "ioc": "203.0.113.45:443", "ioc_type": "ip:port", "threat_type": "botnet_cc", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 90, "first_seen": "2026-12-01 21:14:02 UTC", "tags": ["lab", "lieferavis"], "reference": null},
+    {"id": "lab-tf-0002", "ioc": "198.51.100.23:8443", "ioc_type": "ip:port", "threat_type": "botnet_cc", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 75, "first_seen": "2026-12-02 06:40:11 UTC", "tags": ["lab"], "reference": null},
+    {"id": "lab-tf-0003", "ioc": "cdn-lieferavis.example", "ioc_type": "domain", "threat_type": "payload_delivery", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 80, "first_seen": "2026-12-02 07:02:45 UTC", "tags": ["lab", "lieferavis"], "reference": null},
+    {"id": "lab-tf-0004", "ioc": "203.0.113.200:80", "ioc_type": "ip:port", "threat_type": "botnet_cc", "malware": "osx.lab_stealer", "malware_printable": "LabStealer macOS (fictional)", "confidence_level": 85, "first_seen": "2026-12-01 10:00:00 UTC", "tags": ["lab", "macos"], "reference": null},
+    {"id": "lab-tf-0005", "ioc": "999.12.4.1:443", "ioc_type": "ip:port", "threat_type": "botnet_cc", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 50, "first_seen": "2026-12-02 09:00:00 UTC", "tags": ["lab", "malformed-on-purpose"], "reference": null},
+    {"id": "lab-tf-0006", "ioc": "10.20.0.5:443", "ioc_type": "ip:port", "threat_type": "botnet_cc", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 60, "first_seen": "2026-12-02 09:30:00 UTC", "tags": ["lab", "poisoned-on-purpose"], "reference": null},
+    {"id": "lab-tf-0007", "ioc": "mail.havelbogen-logistik.example", "ioc_type": "domain", "threat_type": "payload_delivery", "malware": "win.lab_loader", "malware_printable": "LabLoader (fictional)", "confidence_level": 40, "first_seen": "2026-12-02 09:31:00 UTC", "tags": ["lab", "poisoned-on-purpose"], "reference": null}
+  ]
+}

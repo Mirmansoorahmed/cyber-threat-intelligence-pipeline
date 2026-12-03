@@ -1,0 +1,7 @@
+{
+  "_note": "Hand-made lab mapping by the author, NOT taken from a published CVE-to-ATT&CK dataset. A published mapping can replace this file once its licence is checked (pending). CVEs not listed here stay 'unmapped'.",
+  "CVE-2026-111357": ["T1190"],
+  "CVE-2025-42884": ["T1190"],
+  "CVE-2026-124194": ["T1203"],
+  "CVE-2026-123890": ["T1210"]
+}

@@ -1,0 +1,7 @@
+{
+  "_snapshot_note": "Synthetic stand-in for BSI / CERT-Bund advisories. IDs are lab IDs, not real WID numbers. Text is written for this lab, not copied from BSI. Live CERT-Bund fetch is not built in v1.",
+  "advisories": [
+    {"id": "LAB-CB-2026-0141", "title": "Ivanti Connect Secure: Schwachstelle ermöglicht Umgehung der Authentisierung", "published": "2026-11-01T10:00:00+01:00", "risk": "hoch", "cves": ["CVE-2026-111357"], "products": [{"vendor": "Ivanti", "product": "Connect Secure"}]},
+    {"id": "LAB-CB-2026-0188", "title": "SAP NetWeaver: Schwachstelle ermöglicht Offenlegung von Informationen", "published": "2026-11-21T09:00:00+01:00", "risk": "mittel", "cves": ["CVE-2025-42884"], "products": [{"vendor": "SAP", "product": "NetWeaver"}]}
+  ]
+}

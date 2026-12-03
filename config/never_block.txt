@@ -1,0 +1,11 @@
+# Values that must never become an indicator. A feed item matching one of these is quarantined.
+# Own domain (fictional)
+havelbogen-logistik.example
+# Private and loopback ranges
+10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16
+127.0.0.0/8
+# Public resolvers we rely on
+8.8.8.8
+1.1.1.1

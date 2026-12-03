@@ -1,0 +1,21 @@
+{
+  "_snapshot_note": "Hand-made event in MISP feed JSON shape. Fictional campaign and values for the Havelbogen lab. Not copied from any public MISP feed.",
+  "events": [
+    {"Event": {
+      "uuid": "6a0f3c2e-4b1d-4f7a-9c11-2e5d8b7a0001",
+      "info": "Lab campaign 'Lieferavis': supplier-themed lure, macro document, encoded PowerShell",
+      "date": "2026-12-02",
+      "threat_level_id": "2",
+      "Tag": [
+        {"name": "tlp:clear"},
+        {"name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Link - T1566.002\""},
+        {"name": "misp-galaxy:mitre-attack-pattern=\"PowerShell - T1059.001\""}
+      ],
+      "Attribute": [
+        {"uuid": "6a0f3c2e-4b1d-4f7a-9c11-2e5d8b7a1001", "type": "domain", "category": "Network activity", "to_ids": true, "value": "lieferavis-portal.example"},
+        {"uuid": "6a0f3c2e-4b1d-4f7a-9c11-2e5d8b7a1002", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "203.0.113.45"},
+        {"uuid": "6a0f3c2e-4b1d-4f7a-9c11-2e5d8b7a1003", "type": "comment", "category": "Other", "to_ids": false, "value": "Seen together with LabLoader C2 in the lab feed."}
+      ]
+    }}
+  ]
+}
